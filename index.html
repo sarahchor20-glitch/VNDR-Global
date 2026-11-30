@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VNDR — Vending empire, simplified.</title>
+<meta name="description" content="VNDR supplies commercial and specialty vending machines — plus the guidance on locations, stock and scaling you need to turn vending into a real business.">
+<link rel="canonical" href="https://vndrglobal.com/">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VNDR — Vending empire, simplified.">
+<meta property="og:description" content="We provide the machines. We simplify the process. You build the empire.">
+<meta property="og:image" content="https://vndrglobal.com/images/machines/ramen-touchscreen-black.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23c8ff2e' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!--
+  ============================== QUICK EDIT GUIDE ==============================
+  • Machines (names, specs, photos) and the "Included with every machine" list
+    live in ONE place: site.js. Edit them there and rebuild (node _build/build.mjs)
+    so the product pages update too. Prices are deliberately not shown: every
+    machine links to the contact page ("Contact us for pricing").
+  • Enquiry email: change ENQUIRY_EMAIL at the top of site.js. The contact and
+    venue forms open the visitor's email app with everything pre-filled.
+  • Colours: change --accent in :root below to re-theme the whole site.
+  =============================================================================
+-->
+
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VNDR","url":"https://vndrglobal.com/","logo":"https://vndrglobal.com/images/brand/vndr-logo.png","email":"support@vndrglobal.com","slogan":"Vending empire, simplified.","sameAs":["https://www.instagram.com/vndrglobal","https://www.tiktok.com/@vndrglobal","https://www.facebook.com/vndrglobal"]}</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="VNDR home"><span class="logo-mark" role="img" aria-label="VNDR"></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="machines/">Machines</a>
+      <a href="build/">Build your machine</a>
+      <a href="venues/">For venues</a>
+      <a href="blog/">Blog</a>
+      <a href="quiz/">Quiz</a>
+      <a href="dashboard/">Log in</a>
+    </nav>
+    <a href="contact/" class="btn btn-primary nav-cta">Contact <span class="arrow">→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow reveal">Vending empire, simplified.</div>
+        <h1 class="reveal">Build your vending empire.<span class="line2">We'll simplify the rest.</span></h1>
+        <p class="lede reveal">Commercial vending machines, specialty vending concepts and the resources you need to turn vending into a real business.</p>
+        <div class="hero-ctas reveal">
+          <a href="build/" class="btn btn-primary">Build your machine <span class="arrow">→</span></a>
+          <a href="machines/" class="btn btn-ghost">Browse machines</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal" id="heroVisual">
+        <figure class="hero-photo"><img src="images/machines/ramen-touchscreen-black.jpg" srcset="images/machines/ramen-touchscreen-black-sm.jpg 640w, images/machines/ramen-touchscreen-black.jpg 1122w" sizes="(max-width: 900px) 70vw, 380px" width="1122" height="1402" alt="Black VNDR touchscreen ramen vending machine stocked with cup noodles, with a hot-water station and card reader" fetchpriority="high"></figure>
+        <div class="chip chip-1"><span class="dot"></span><div><small>Live status</small>Online · Stock 86%</div></div>
+        <div class="chip chip-2"><span class="dot"></span><div><small>Hot water</small>Ready to serve</div></div>
+        <div class="chip chip-3"><span class="dot"></span><div><small>Today</small>Sale · Tonkotsu cup</div></div>
+      </div>
+    </div>
+    <div class="path reveal" aria-label="The VNDR path">
+      <span>Machine</span><i></i><span>Location</span><i></i><span>Stock</span><i></i><span>Launch</span><i></i><span>Scale</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<div class="statement">
+  <div class="wrap">
+    <p class="reveal">You don't need 50 machines to start a vending business. <em>You need one good machine in the right location.</em></p>
+  </div>
+</div>
+
+<!-- ============ WHO ============ -->
+<section class="who-sec">
+  <div class="wrap">
+    <div class="who-top">
+      <div>
+        <div class="eyebrow reveal">Who it's for</div>
+        <h2 class="reveal">Wherever you're starting from.</h2>
+      </div>
+      <p class="reveal">No shopfront. No staff. No need to know everything about vending first.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who reveal"><h3>The beginner</h3><q>I want another income stream, but I don't know where to start.</q></div>
+      <div class="who reveal"><h3>The side hustler</h3><q>I need something that runs while I'm at my day job.</q></div>
+      <div class="who reveal"><h3>The investor</h3><q>I want a straightforward physical asset in a profitable spot.</q></div>
+      <div class="who reveal"><h3>The operator</h3><q>I've got a route. I want more machines and something different.</q></div>
+      <div class="who reveal"><h3>The different thinker</h3><q>I don't want another online business. I want something real.</q></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MACHINES ============ -->
+<section class="machines" id="machines">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow reveal">The machines</div>
+        <h2 class="reveal">Your first machine. <span class="muted">Or your next.</span></h2>
+      </div>
+      <p class="lede reveal">Your first machine could be the beginning of something much bigger. Pick the one that fits the business you want to build, then tap it for the full specs.</p>
+    </div>
+    <div class="machine-grid" id="machineGrid"></div>
+    <div class="reveal" style="margin-top: 40px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;"><a href="machines/" class="btn btn-ghost">Compare all machines <span class="arrow">→</span></a><a href="quiz/which-vending-machine/" class="btn btn-primary">Not sure? Take the quiz <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- ============ SPOTLIGHT ============ -->
+<section class="spot">
+  <div class="wrap">
+    <div class="spot-grid">
+      <div class="spot-visual collage reveal" id="spotVisual">
+        <figure class="media photo"><img src="images/ramen/rar-shelves.jpg" srcset="images/ramen/rar-shelves-sm.jpg 640w, images/ramen/rar-shelves.jpg 1200w" sizes="(max-width: 900px) 60vw, 360px" width="1200" height="1600" alt="Shelves of cup noodles inside a ramen vending machine" loading="lazy" style="object-position:40% 50%"><figcaption class="cap">Right Away Ramen</figcaption></figure>
+        <figure class="media photo"><img src="images/ramen/rar-collect-sm.jpg" width="640" height="853" alt="&quot;Collect Noodz Here&quot; pick-up door on a branded ramen vending machine" loading="lazy" style="object-position:50% 62%"></figure>
+        <figure class="media photo"><img src="images/ramen/rar-hot-water-sm.jpg" width="640" height="853" alt="Hot-water station on a ramen vending machine with a noodle cup" loading="lazy" style="object-position:50% 60%"></figure>
+      </div>
+      <div>
+        <div class="eyebrow reveal">Specialty spotlight</div>
+        <h2 class="reveal">Hot ramen. <span class="muted">Any hour.</span></h2>
+        <p class="lede reveal" style="margin-top: 24px;">The Interactive Ramen Machine serves instant noodles with a built-in hot-water station. It's a vending concept people stop for, film and come back to.</p>
+        <div class="spot-feats reveal">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Interactive touchscreen</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Hot-water dispensing</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg>Online machine monitoring</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg>Custom branding &amp; wrap</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v8M6 3v5a2 2 0 0 0 4 0V3M8 11v10M16 3c-1.5 0-3 2-3 6h3v12"/></svg>Cutlery compartment</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M6 12h12"/></svg>Independent water storage</div>
+        </div>
+        <div class="price-row reveal">
+          <a class="btn btn-primary" href="contact/?machine=ramen" data-machine="ramen">Contact us for pricing <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="machines/ramen-vending-machine/">Explore the ramen machine</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="light" id="how">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow reveal">How it works</div>
+        <h2 class="reveal">Start with <span class="accent">one machine.</span></h2>
+      </div>
+      <p class="lede reveal">The machine is only one part of the business. Here's the whole path, in five steps.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="num">01</span><h3>Choose your machine</h3><p>Choose the machine that fits the business you want to build: classic snacks and drinks, or a specialty concept that stands out.</p></div>
+      <div class="step reveal"><span class="num">02</span><h3>Find your location</h3><p>A great machine needs a great location. VNDR helps you understand what makes a location worth pursuing, and how to approach the business that owns it.</p></div>
+      <div class="step reveal"><span class="num">03</span><h3>Stock it</h3><p>Choose products based on your audience, your location and your margins. Sell what people there actually want.</p></div>
+      <div class="step reveal"><span class="num">04</span><h3>Launch</h3><p>Get your machine installed, switched on and selling. Keep an eye on it from your phone.</p></div>
+      <div class="step reveal"><span class="num">05</span><h3>Scale</h3><p>Once your first machine is working, reinvest and add more. Same playbook, more locations.</p></div>
+    </div>
+    <div class="growth">
+      <div class="g-col reveal"><div class="units"><i></i></div><strong>One machine can become two.</strong></div>
+      <div class="g-col reveal"><div class="units"><i></i><i></i><i></i><i></i><i></i></div><strong>Two can become five.</strong></div>
+      <div class="g-col reveal"><div class="units"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Five can become a vending business.</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATIONS ============ -->
+<section id="locations">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow reveal">Locations</div>
+        <h2 class="reveal">The machine isn't the business. <span class="accent">The location is.</span></h2>
+      </div>
+    </div>
+    <p class="lede reveal" style="margin: -24px 0 32px;">A great location isn't just busy. It's busy with people who need something, have few other options, and are there at the hours your machine is open.</p>
+    <div class="formula reveal" aria-label="What makes a great location">
+      <span>Foot traffic</span><b>+</b><span>Captive audience</span><b>+</b><span>Demand</span><b>+</b><span>Operating hours</span><b>+</b><span>Limited alternatives</span><b>=</b><span class="eq">A location worth pursuing</span>
+    </div>
+    <div class="loc-grid" id="locGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section style="padding-top: 0;">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow reveal">Run the numbers</div>
+        <h2 class="reveal">What could one machine do?</h2>
+      </div>
+      <p class="lede reveal">Move the sliders to see how sales, pricing and location deals shape your monthly profit and payback time.</p>
+    </div>
+    <div id="calc" class="reveal"></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section class="light" id="learn">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow reveal">Vending 101</div>
+        <h2 class="reveal">Stop overthinking vending. <span class="accent">Start building.</span></h2>
+      </div>
+      <p class="lede reveal">Short, practical guides that answer the questions every new operator asks, in plain English. <a href="blog/" style="color:var(--ink);text-decoration:underline">Visit the blog →</a></p>
+    </div>
+    <div class="learn-grid" id="learnGrid"></div>
+
+    <div class="resources">
+      <div>
+        <div class="eyebrow reveal">Free resources</div>
+        <h3 class="reveal" style="font-size: clamp(28px, 3vw, 40px);">Tools to take the guesswork out.</h3>
+        <p class="muted reveal" style="margin-top: 16px; max-width: 36ch;">Request any of these and we'll send it to your inbox.</p>
+      </div>
+      <div class="res-list" id="resList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow reveal">About VNDR</div>
+        <h2 class="reveal">Vending doesn't have to be complicated.</h2>
+        <figure class="about-photo reveal"><img src="images/machines/dark-pair.jpg" width="508" height="508" alt="Two black VNDR vending machines side by side" loading="lazy"></figure>
+      </div>
+      <div class="about-copy reveal">
+        <p><strong>VNDR was created to make vending more accessible</strong> to people who want to build something of their own.</p>
+        <p>We believe vending can be more than a machine sitting in a corner. With the right machine, the right products and the right location, it can become a scalable business.</p>
+        <p>So we don't sell you a machine and leave you to it. We help with the whole path: machine, location, stock, launch and scale.</p>
+        <p>That's why we're building VNDR around one simple idea: <strong>vending empire, simplified.</strong></p>
+        <div class="values">
+          <span>Simplicity</span><span>Transparency</span><span>Independence</span><span>Practicality</span><span>Scalability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INCLUDED + CONTACT ============ -->
+<section class="sec" id="included">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal">Included</div>
+      <h2 class="reveal">Included with every machine.</h2>
+      <p class="lede reveal" style="margin-top:16px">No surprise add-ons. Every machine comes ready for your country, with shipping to your nearest port.</p>
+    </div>
+    <div id="inclGrid" class="incl reveal"></div>
+    <div class="cta-band reveal" style="margin-top:48px">
+      <div><h2>Let's build your first machine.</h2><p>Tell us what you're after and where you are. We'll send pricing and next steps.</p></div>
+      <div class="btns">
+        <a href="contact/" class="btn">Contact us for pricing <span class="arrow">→</span></a>
+        <a href="venues/" class="btn alt">I have a venue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-big">
+      <span>We provide the machines.</span>
+      <span>We simplify the process.</span>
+      <span>You build the empire.</span>
+    </div>
+    <div class="foot-row">
+      <a href="#top" class="logo"><span class="logo-mark" role="img" aria-label="VNDR"></span></a>
+      <nav>
+        <a href="machines/">Machines</a>
+        <a href="build/">Build your machine</a>
+        <a href="venues/">For venues</a>
+        <a href="blog/">Blog</a>
+        <a href="quiz/">Quizzes</a>
+        <a href="contact/">Contact</a>
+        <a href="dashboard/">Operator login</a>
+      </nav>
+      <div class="socials"><span class="handle">@VNDRglobal</span><a href="https://www.instagram.com/vndrglobal" target="_blank" rel="noopener" aria-label="VNDR on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@vndrglobal" target="_blank" rel="noopener" aria-label="VNDR on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.7-.3-3.9-1v6.2c0 4-3.3 6.2-6.3 5.8-4.4-.6-5.9-5.6-3.5-8.6 1.3-1.6 3.3-2.3 5.4-2v3.2c-.4-.1-.8-.2-1.3-.1-1.6.2-2.4 1.6-2 3 .5 1.6 2.8 2.1 4 .8.5-.5.6-1.2.6-1.9V3h3.1z"/></svg></a><a href="https://www.facebook.com/vndrglobal" target="_blank" rel="noopener" aria-label="VNDR on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21h3.1z"/></svg></a><a class="mail" href="mailto:support@vndrglobal.com">support@vndrglobal.com</a></div>
+      <span>© <span id="year"></span> VNDR. Vending empire, simplified.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="site.js"></script>
+<script>
+/* =================== EDIT ME =================== */
+
+const LOCATIONS = [
+  ['Universities', 'Thousands of students, long days, tight budgets.', 'cap'],
+  ['Student accommodation', 'Late-night demand, right where people live.', 'home'],
+  ['Gyms', 'Drinks and protein, pre and post workout.', 'gym'],
+  ['Offices', 'A captive audience, five days a week.', 'office'],
+  ['Warehouses', 'Shift workers, early starts, nowhere close by.', 'box'],
+  ['Distribution centres', '24/7 operations with round-the-clock demand.', 'truck'],
+  ['Hospitals', 'Staff, patients and visitors at every hour.', 'plus'],
+  ['Shopping centres', 'Constant foot traffic and impulse buys.', 'bag'],
+  ['Hotels', 'Guests who need something after reception closes.', 'bed'],
+  ['Apartment buildings', 'Residents who would rather not leave the building.', 'building'],
+  ['Transport hubs', 'People waiting, with time and a reason to buy.', 'train'],
+  ['Entertainment venues', 'Peak crowds and late finishes.', 'ticket']
+];
+
+const GUIDES = [   // [title, link, label]
+  ['Is a vending business a good idea for you?', 'blog/is-a-vending-machine-business-a-good-idea/', 'Guide'],
+  ['How to start a vending machine business', 'blog/how-to-start-a-vending-machine-business/', 'Guide'],
+  ['How to find great locations', 'blog/how-to-find-vending-machine-locations/', 'Guide'],
+  ['What to sell in a vending machine', 'blog/what-to-sell-in-a-vending-machine/', 'Guide'],
+  ['What it costs to start', 'blog/how-much-does-it-cost-to-start-a-vending-business/', 'Guide'],
+  ['Ramen vending machines: the complete guide', 'blog/ramen-vending-machines-guide/', 'Guide'],
+  ['Quiz: is vending right for you?', 'quiz/is-vending-right-for-you/', 'Quiz'],
+  ['Quiz: which machine should you start with?', 'quiz/which-vending-machine/', 'Quiz']
+];
+
+const RESOURCES = [
+  'Vending startup guide',
+  'Location checklist',
+  'Machine comparison guide',
+  'Profit calculator spreadsheet',
+  'Product guide',
+  'Location pitch templates'
+];
+/* ================ END EDIT ME ================ */
+
+
+/* ---------- Icons ---------- */
+const ICONS = {
+  cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
+  home: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+  gym: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+  office: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  truck: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  plus: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',
+  bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  bed: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',
+  building: '<rect x="5" y="2" width="14" height="20" rx="1"/><path d="M9 6h2M13 6h2M9 10h2M13 10h2M9 14h2M13 14h2M11 22v-4h2v4"/>',
+  train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+  ticket: '<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z" transform="translate(0 2)"/><path d="M14 6v12" stroke-dasharray="2 2"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+
+/* ---------- Render ---------- */
+
+
+$('#machineGrid').innerHTML = MACHINES.map(m => machineCard(m, '', 'card')).join('');
+
+const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+$('#inclGrid').innerHTML = INCLUDED.map(([h, p]) => `<div class="incl-item">${tick}<div><b>${esc(h)}</b><span>${esc(p)}</span></div></div>`).join('');
+
+$('#locGrid').innerHTML = LOCATIONS.map(([n, d, i]) => `<div class="loc reveal">${icon(i)}<h4>${esc(n)}</h4><p>${esc(d)}</p></div>`).join('');
+
+$('#learnGrid').innerHTML = GUIDES.map(([g, href, label], i) => `
+  <a class="guide reveal" href="${href}">
+    <span class="n"><span>${String(i + 1).padStart(2, '0')}</span><span>${label} →</span></span>
+    <h4>${esc(g)}</h4>
+  </a>`).join('');
+
+$('#resList').innerHTML = RESOURCES.map(r => `<button class="res reveal" data-resource="${esc(r)}"><span>${esc(r)}</span><small>Request →</small></button>`).join('');
+
+/* ---------- Resource requests -> contact page ---------- */
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-resource]');
+  if (!r) return;
+  saveEnquiry({ message: `Please send me: ${r.dataset.resource}` });
+  location.href = 'contact/';
+});
+
+/* ---------- Calculator ---------- */
+mountCalc($('#calc'));
+
+initChrome();
+</script>
+</body>
+</html>
