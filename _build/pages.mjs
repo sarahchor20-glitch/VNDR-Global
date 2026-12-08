@@ -56,6 +56,9 @@ function contactPage() {
             <option>Not sure yet</option>
             ${MACHINES.map(m => `<option value="${esc(m.name)}" data-id="${m.id}">${esc(m.name)}</option>`).join('')}
             <option value="Snack and drink combo machine" data-id="combo">Snack and drink combo machine</option>
+            <option value="Ice cream machine" data-id="ice-cream">Ice cream machine</option>
+            <option value="Açaí machine" data-id="acai">Açaí machine</option>
+            <option value="Coffee machine" data-id="coffee">Coffee machine</option>
             <option value="A custom build" data-id="build">A custom build (from the builder)</option>
           </select>
         </div>

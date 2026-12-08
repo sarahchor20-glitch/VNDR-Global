@@ -104,8 +104,7 @@ const NAV = [
   ['machines', 'Machines', 'machines/'],
   ['build', 'Build your machine', 'build/'],
   ['venues', 'For venues', 'venues/'],
-  ['blog', 'Blog', 'blog/'],
-  ['login', 'Log in', 'dashboard/']
+  ['blog', 'Blog', 'blog/']
 ];
 
 /** Write one page. `pagePath` is a folder like 'machines/ramen-vending-machine/'. */
