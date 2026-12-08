@@ -361,13 +361,6 @@ const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 /* ---------- Render ---------- */
 
 
-/* Extra machines shown on the home page carousel (no product page yet: they link to the builder or contact page) */
-const MORE_MACHINES = [
-  { id: 'combo', name: 'Snack + Drink Combo', tag: 'Combo', short: 'Snacks and drinks in one machine, with a touchscreen or a traditional keypad.', page: 'build/', photo: 'images/machines/combo-touch', photoAlt: 'Black snack and drink combo vending machine with a touchscreen, in a shopping centre' },
-  { id: 'ice-cream', name: 'Ice Cream Machine', tag: 'Frozen', short: 'Soft-serve made fresh to order, with toppings and sauces.', page: 'contact/', photo: 'images/machines/ice-cream', photoAlt: 'Pink ice cream vending machine with a large touchscreen' },
-  { id: 'acai', name: 'Açaí Machine', tag: 'Frozen', short: 'Fresh açaí bowls on demand, with toppings and sauces.', page: 'contact/', photo: 'images/machines/acai', photoAlt: 'Purple açaí bowl vending machine with a large touchscreen' },
-  { id: 'coffee', name: 'Coffee Machine', tag: 'Hot drinks', short: 'Fresh coffee and hot drinks, ordered on a touchscreen.', page: 'contact/', photo: 'images/machines/coffee', photoAlt: 'Black coffee vending machine with a touchscreen drinks menu' }
-];
 const mcGrid = $('#machineGrid');
 mcGrid.innerHTML = [...MACHINES, ...MORE_MACHINES].map(m => machineCard(m, '', 'card')).join('');
 mcGrid.querySelectorAll('.m-card').forEach(c => c.classList.remove('reveal'));

@@ -44,7 +44,7 @@
     <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Machines</span></nav>
     <div class="eyebrow reveal">The machines</div>
     <h1 class="reveal">Pick your machine. <span class="muted">Build from there.</span></h1>
-    <p class="lede reveal">Ramen, snack and drinks. Every machine is chosen to be simple to run and easy to place, and to be the start of something bigger.</p>
+    <p class="lede reveal">Ramen, snack, drinks, combo, ice cream, açaí and coffee. Every machine is chosen to be simple to run and easy to place, and to be the start of something bigger.</p>
     <p class="reveal" style="margin-top:28px"><a href="../quiz/which-vending-machine/" class="btn btn-ghost">Not sure? Take the 60-second quiz →</a></p>
   </div>
 </section>
@@ -52,23 +52,16 @@
 <div class="tabs-bar">
   <div class="wrap">
     <div class="tabs" id="tabs" role="group" aria-label="Filter machines by category">
-      <button type="button" data-cat="all" aria-pressed="true">All machines <span>4</span></button>
-      <button type="button" data-cat="ramen" aria-pressed="false">Ramen <span>1</span></button><button type="button" data-cat="snack" aria-pressed="false">Snack <span>2</span></button><button type="button" data-cat="drinks" aria-pressed="false">Drinks <span>1</span></button>
+      <button type="button" data-cat="all" aria-pressed="true">All machines <span>8</span></button>
+      <button type="button" data-cat="ramen" aria-pressed="false">Ramen <span>1</span></button><button type="button" data-cat="snack" aria-pressed="false">Snack <span>2</span></button><button type="button" data-cat="drinks" aria-pressed="false">Drinks <span>1</span></button><button type="button" data-cat="combo" aria-pressed="false">Combo <span>1</span></button><button type="button" data-cat="frozen" aria-pressed="false">Ice cream &amp; açaí <span>2</span></button><button type="button" data-cat="coffee" aria-pressed="false">Coffee <span>1</span></button>
     </div>
   </div>
 </div>
 
 <div class="wrap" id="catalogue">
-  
-  <section class="cat" id="ramen" data-cat="ramen" aria-labelledby="h-ramen">
-    <div class="cat-head reveal">
-      <span class="num">01 / 1 model</span>
-      <h2 id="h-ramen">Ramen</h2>
-      <p>Hot noodles on demand. The specialty machine people stop for.</p>
-    </div>
-    <div class="machine-grid">
-      
-  <article class="m-card reveal">
+  <div class="machine-grid cat-grid">
+    
+  <article class="m-card" data-cat="ramen">
     <a class="m-visual has-photo" href="../machines/ramen-vending-machine/" tabindex="-1" aria-hidden="true"><span class="m-tag hot">Specialty</span><img src="../images/machines/ramen-touchscreen-black-sm.jpg" alt="Black VNDR touchscreen ramen vending machine stocked with cup noodles" loading="lazy" width="640" height="800"></a>
     <div class="m-body">
       <h3><a href="../machines/ramen-vending-machine/">Ramen Vending Machine</a></h3>
@@ -79,17 +72,7 @@
       </div>
     </div>
   </article>
-    </div>
-  </section>
-  <section class="cat" id="snack" data-cat="snack" aria-labelledby="h-snack">
-    <div class="cat-head reveal">
-      <span class="num">02 / 2 models</span>
-      <h2 id="h-snack">Snack</h2>
-      <p>The backbone of vending: chilled or ambient, built to sell every day.</p>
-    </div>
-    <div class="machine-grid">
-      
-  <article class="m-card reveal">
+  <article class="m-card" data-cat="snack">
     <a class="m-visual has-photo" href="../machines/refrigerated-snack-vending-machine/" tabindex="-1" aria-hidden="true"><span class="m-tag ">Refrigerated</span><img src="../images/machines/snack-drink-front-sm.jpg" alt="VNDR snack and drink vending machine stocked with snacks and cold drinks" loading="lazy" width="640" height="800"></a>
     <div class="m-body">
       <h3><a href="../machines/refrigerated-snack-vending-machine/">Refrigerated Snack Machine</a></h3>
@@ -100,7 +83,7 @@
       </div>
     </div>
   </article>
-  <article class="m-card reveal">
+  <article class="m-card" data-cat="snack">
     <a class="m-visual has-photo" href="../machines/snack-vending-machine/" tabindex="-1" aria-hidden="true"><span class="m-tag ">Best first machine</span><img src="../images/machines/snack-drink-hallway-sm.jpg" alt="Black VNDR snack vending machine in a hallway" loading="lazy" width="640" height="800"></a>
     <div class="m-body">
       <h3><a href="../machines/snack-vending-machine/">Non-Refrigerated Snack Machine</a></h3>
@@ -111,17 +94,7 @@
       </div>
     </div>
   </article>
-    </div>
-  </section>
-  <section class="cat" id="drinks" data-cat="drinks" aria-labelledby="h-drinks">
-    <div class="cat-head reveal">
-      <span class="num">03 / 1 model</span>
-      <h2 id="h-drinks">Drinks</h2>
-      <p>Cold drinks, high turnover, simple to stock and run.</p>
-    </div>
-    <div class="machine-grid">
-      
-  <article class="m-card reveal">
+  <article class="m-card" data-cat="drinks">
     <a class="m-visual has-photo" href="../machines/drink-vending-machine/" tabindex="-1" aria-hidden="true"><span class="m-tag ">Refrigerated</span><img src="../images/machines/studio-front-2-sm.jpg" alt="Black VNDR vending machine with chilled drinks, front view" loading="lazy" width="640" height="800"></a>
     <div class="m-body">
       <h3><a href="../machines/drink-vending-machine/">Drinks Machine</a></h3>
@@ -132,52 +105,62 @@
       </div>
     </div>
   </article>
+  <article class="m-card" data-cat="combo">
+    <a class="m-visual has-photo" href="../build/" tabindex="-1" aria-hidden="true"><span class="m-tag ">Combo</span><img src="../images/machines/combo-touch-sm.jpg" alt="Black snack and drink combo vending machine with a touchscreen, in a shopping centre" loading="lazy" width="640" height="800"></a>
+    <div class="m-body">
+      <h3><a href="../build/">Snack + Drink Combo</a></h3>
+      <p>Snacks and drinks in one machine, with a touchscreen or a traditional keypad.</p>
+      <div class="m-foot">
+        <a class="btn btn-primary btn-sm" href="../contact/?machine=combo" data-machine="combo">Contact us for pricing</a>
+        <a class="m-more" href="../build/" aria-label="View Snack + Drink Combo">→</a>
+      </div>
     </div>
-  </section>
+  </article>
+  <article class="m-card" data-cat="frozen">
+    <a class="m-visual has-photo" href="../contact/" tabindex="-1" aria-hidden="true"><span class="m-tag ">Frozen</span><img src="../images/machines/ice-cream-sm.jpg" alt="Pink ice cream vending machine with a large touchscreen" loading="lazy" width="640" height="800"></a>
+    <div class="m-body">
+      <h3><a href="../contact/">Ice Cream Machine</a></h3>
+      <p>Soft-serve made fresh to order, with toppings and sauces.</p>
+      <div class="m-foot">
+        <a class="btn btn-primary btn-sm" href="../contact/?machine=ice-cream" data-machine="ice-cream">Contact us for pricing</a>
+        <a class="m-more" href="../contact/" aria-label="View Ice Cream Machine">→</a>
+      </div>
+    </div>
+  </article>
+  <article class="m-card" data-cat="frozen">
+    <a class="m-visual has-photo" href="../contact/" tabindex="-1" aria-hidden="true"><span class="m-tag ">Frozen</span><img src="../images/machines/acai-sm.jpg" alt="Purple açaí bowl vending machine with a large touchscreen" loading="lazy" width="640" height="800"></a>
+    <div class="m-body">
+      <h3><a href="../contact/">Açaí Machine</a></h3>
+      <p>Fresh açaí bowls on demand, with toppings and sauces.</p>
+      <div class="m-foot">
+        <a class="btn btn-primary btn-sm" href="../contact/?machine=acai" data-machine="acai">Contact us for pricing</a>
+        <a class="m-more" href="../contact/" aria-label="View Açaí Machine">→</a>
+      </div>
+    </div>
+  </article>
+  <article class="m-card" data-cat="coffee">
+    <a class="m-visual has-photo" href="../contact/" tabindex="-1" aria-hidden="true"><span class="m-tag ">Hot drinks</span><img src="../images/machines/coffee-sm.jpg" alt="Black coffee vending machine with a touchscreen drinks menu" loading="lazy" width="640" height="800"></a>
+    <div class="m-body">
+      <h3><a href="../contact/">Coffee Machine</a></h3>
+      <p>Fresh coffee and hot drinks, ordered on a touchscreen.</p>
+      <div class="m-foot">
+        <a class="btn btn-primary btn-sm" href="../contact/?machine=coffee" data-machine="coffee">Contact us for pricing</a>
+        <a class="m-more" href="../contact/" aria-label="View Coffee Machine">→</a>
+      </div>
+    </div>
+  </article>
+  </div>
+  <p class="cat-empty" id="catEmpty" hidden>No machines in this category yet.</p>
 </div>
 
-<section class="compare" id="compare">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow reveal">Compare</div><h2 class="reveal">Every machine, side by side.</h2></div>
-      <p class="lede reveal">Hot or cold. Chilled or ambient. Here's the quick version.</p>
-    </div>
-    <div class="table-wrap reveal">
-      <table class="cmp">
-        <thead><tr><th>Machine</th><th>Category</th><th>Interface</th><th>Temperature</th><th>Great for</th><th></th></tr></thead>
-        <tbody>
-          <tr>
-            <td><a href="../machines/ramen-vending-machine/">Ramen Vending Machine</a></td>
-            <td>Ramen</td>
-            <td>Touchscreen</td><td>Hot water</td>
-            <td>Universities, student accommodation, hospitals</td>
-            <td><a href="../contact/?machine=ramen" data-machine="ramen">Contact us for pricing</a></td></tr><tr>
-            <td><a href="../machines/refrigerated-snack-vending-machine/">Refrigerated Snack Machine</a></td>
-            <td>Snack</td>
-            <td>Keypad</td><td>Refrigerated</td>
-            <td>Offices, hospitals, gyms</td>
-            <td><a href="../contact/?machine=snack-chilled" data-machine="snack-chilled">Contact us for pricing</a></td></tr><tr>
-            <td><a href="../machines/snack-vending-machine/">Non-Refrigerated Snack Machine</a></td>
-            <td>Snack</td>
-            <td>Keypad</td><td>Ambient</td>
-            <td>Offices, warehouses, apartment buildings</td>
-            <td><a href="../contact/?machine=snack" data-machine="snack">Contact us for pricing</a></td></tr><tr>
-            <td><a href="../machines/drink-vending-machine/">Drinks Machine</a></td>
-            <td>Drinks</td>
-            <td>Keypad</td><td>Refrigerated</td>
-            <td>Gyms, sports centres, warehouses</td>
-            <td><a href="../contact/?machine=drinks" data-machine="drinks">Contact us for pricing</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div style="margin-top:120px"><div class="cta-band reveal">
+<section class="sec">
+  <div class="wrap"><div class="cta-band reveal">
     <div><h2>Not sure which machine?</h2><p>Take the quiz, or tell us about your location and we'll help you choose.</p></div>
     <div class="btns">
       <a href="../quiz/which-vending-machine/" class="btn">Take the quiz <span class="arrow">→</span></a>
       <a href="../contact/" class="btn alt">Ask us</a>
     </div>
   </div></div>
-  </div>
 </section>
 
 </main>
@@ -212,8 +195,9 @@ const tabs = document.getElementById('tabs');
 function filter(cat, scroll) {
   if (!CATEGORIES.some(c => c.id === cat)) cat = 'all';
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
-  document.querySelectorAll('.cat').forEach(s => { s.hidden = cat !== 'all' && s.dataset.cat !== cat; });
-  document.querySelectorAll('.cat .reveal').forEach(el => el.classList.add('in'));
+  let shown = 0;
+  document.querySelectorAll('.cat-grid .m-card').forEach(c => { c.hidden = cat !== 'all' && c.dataset.cat !== cat; if (!c.hidden) shown++; });
+  document.getElementById('catEmpty').hidden = shown > 0;
   if (scroll) document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
 }
 tabs.addEventListener('click', e => {

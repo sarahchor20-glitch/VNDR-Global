@@ -1,5 +1,5 @@
 // Product pages. Text lives here; machine names, features and specs come from site.js.
-import { MACHINES, CATEGORIES, machine, machineSVG, machineCard, includedGrid, esc, writePage, slot, art, photo, PHOTOS, icon, crumbs, faqBlock, ctaBand, BASE_URL } from './lib.mjs';
+import { MACHINES, MORE_MACHINES, CATEGORIES, machine, machineSVG, machineCard, includedGrid, esc, writePage, slot, art, photo, PHOTOS, icon, crumbs, faqBlock, ctaBand, BASE_URL } from './lib.mjs';
 
 const I = {
   screen: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M10 18h4"/>',
@@ -602,6 +602,7 @@ function standardPage(p) {
    Catalogue: machines/
    ===================================================================== */
 function cataloguePage() {
+  const ALL = [...MACHINES, ...MORE_MACHINES];
   const crumb = crumbs('../', [['Home', 'index.html'], ['Machines']]);
   writePage({
     pagePath: 'machines/',
@@ -615,7 +616,7 @@ function cataloguePage() {
     ${crumb.html}
     <div class="eyebrow reveal">The machines</div>
     <h1 class="reveal">Pick your machine. <span class="muted">Build from there.</span></h1>
-    <p class="lede reveal">Ramen, snack and drinks. Every machine is chosen to be simple to run and easy to place, and to be the start of something bigger.</p>
+    <p class="lede reveal">Ramen, snack, drinks, combo, ice cream, açaí and coffee. Every machine is chosen to be simple to run and easy to place, and to be the start of something bigger.</p>
     <p class="reveal" style="margin-top:28px"><a href="${root}quiz/which-vending-machine/" class="btn btn-ghost">Not sure? Take the 60-second quiz →</a></p>
   </div>
 </section>
@@ -623,50 +624,21 @@ function cataloguePage() {
 <div class="tabs-bar">
   <div class="wrap">
     <div class="tabs" id="tabs" role="group" aria-label="Filter machines by category">
-      <button type="button" data-cat="all" aria-pressed="true">All machines <span>${MACHINES.length}</span></button>
-      ${CATEGORIES.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="false">${esc(c.name)} <span>${MACHINES.filter(m => m.category === c.id).length}</span></button>`).join('')}
+      <button type="button" data-cat="all" aria-pressed="true">All machines <span>${ALL.length}</span></button>
+      ${CATEGORIES.filter(c => ALL.some(m => m.category === c.id)).map(c => `<button type="button" data-cat="${c.id}" aria-pressed="false">${esc(c.name)} <span>${ALL.filter(m => m.category === c.id).length}</span></button>`).join('')}
     </div>
   </div>
 </div>
 
 <div class="wrap" id="catalogue">
-  ${CATEGORIES.map((c, i) => {
-    const list = MACHINES.filter(m => m.category === c.id);
-    return `
-  <section class="cat" id="${c.id}" data-cat="${c.id}" aria-labelledby="h-${c.id}">
-    <div class="cat-head reveal">
-      <span class="num">${String(i + 1).padStart(2, '0')} / ${list.length} ${list.length === 1 ? 'model' : 'models'}</span>
-      <h2 id="h-${c.id}">${esc(c.name)}</h2>
-      <p>${esc(c.blurb)}</p>
-    </div>
-    <div class="machine-grid">
-      ${list.map(m => machineCard(m, root, 'cat')).join('')}
-    </div>
-  </section>`;
-  }).join('')}
+  <div class="machine-grid cat-grid">
+    ${ALL.map(m => machineCard(m, root, 'cat').replace('<article class="m-card reveal">', `<article class="m-card" data-cat="${m.category}">`)).join('')}
+  </div>
+  <p class="cat-empty" id="catEmpty" hidden>No machines in this category yet.</p>
 </div>
 
-<section class="compare" id="compare">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow reveal">Compare</div><h2 class="reveal">Every machine, side by side.</h2></div>
-      <p class="lede reveal">Hot or cold. Chilled or ambient. Here's the quick version.</p>
-    </div>
-    <div class="table-wrap reveal">
-      <table class="cmp">
-        <thead><tr><th>Machine</th><th>Category</th><th>Interface</th><th>Temperature</th><th>Great for</th><th></th></tr></thead>
-        <tbody>
-          ${MACHINES.map(m => `<tr>
-            <td><a href="${root}${m.page}">${esc(m.name)}</a></td>
-            <td>${esc(CATEGORIES.find(c => c.id === m.category).name)}</td>
-            <td>${esc(m.interface)}</td><td>${esc(m.temp)}</td>
-            <td>${esc(m.specs['Ideal locations'].split(', ').slice(0, 3).join(', '))}</td>
-            <td><a href="${root}contact/?machine=${m.id}" data-machine="${m.id}">Contact us for pricing</a></td></tr>`).join('')}
-        </tbody>
-      </table>
-    </div>
-    <div style="margin-top:120px">${ctaBand(root, { h: 'Not sure which machine?', p: 'Take the quiz, or tell us about your location and we\'ll help you choose.', primary: ['Take the quiz', 'quiz/which-vending-machine/'], secondary: ['Ask us', 'contact/'] })}</div>
-  </div>
+<section class="sec">
+  <div class="wrap">${ctaBand(root, { h: 'Not sure which machine?', p: 'Take the quiz, or tell us about your location and we\'ll help you choose.', primary: ['Take the quiz', 'quiz/which-vending-machine/'], secondary: ['Ask us', 'contact/'] })}</div>
 </section>
 `,
     scripts: `<script>
@@ -674,8 +646,9 @@ const tabs = document.getElementById('tabs');
 function filter(cat, scroll) {
   if (!CATEGORIES.some(c => c.id === cat)) cat = 'all';
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
-  document.querySelectorAll('.cat').forEach(s => { s.hidden = cat !== 'all' && s.dataset.cat !== cat; });
-  document.querySelectorAll('.cat .reveal').forEach(el => el.classList.add('in'));
+  let shown = 0;
+  document.querySelectorAll('.cat-grid .m-card').forEach(c => { c.hidden = cat !== 'all' && c.dataset.cat !== cat; if (!c.hidden) shown++; });
+  document.getElementById('catEmpty').hidden = shown > 0;
   if (scroll) document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
 }
 tabs.addEventListener('click', e => {

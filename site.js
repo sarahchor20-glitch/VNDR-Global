@@ -16,7 +16,18 @@ const LOGO_PATH = 'M166.8,356C160.3,355.4 149.2,353.2 145.5,351.8C133.9,347.2 12
 const CATEGORIES = [
   { id: 'ramen',  name: 'Ramen',  blurb: 'Hot noodles on demand. The specialty machine people stop for.' },
   { id: 'snack',  name: 'Snack',  blurb: 'The backbone of vending: chilled or ambient, built to sell every day.' },
-  { id: 'drinks', name: 'Drinks', blurb: 'Cold drinks, high turnover, simple to stock and run.' }
+  { id: 'drinks', name: 'Drinks', blurb: 'Cold drinks, high turnover, simple to stock and run.' },
+  { id: 'combo',  name: 'Combo',  blurb: 'Snacks and drinks in one machine.' },
+  { id: 'frozen', name: 'Ice cream & açaí', blurb: 'Frozen treats made fresh to order.' },
+  { id: 'coffee', name: 'Coffee', blurb: 'Fresh coffee and hot drinks, self-serve.' }
+];
+
+// Machines without their own product page yet: they link to the builder or the contact page.
+const MORE_MACHINES = [
+  { id: 'combo', category: 'combo', name: 'Snack + Drink Combo', tag: 'Combo', short: 'Snacks and drinks in one machine, with a touchscreen or a traditional keypad.', page: 'build/', photo: 'images/machines/combo-touch', photoAlt: 'Black snack and drink combo vending machine with a touchscreen, in a shopping centre' },
+  { id: 'ice-cream', category: 'frozen', name: 'Ice Cream Machine', tag: 'Frozen', short: 'Soft-serve made fresh to order, with toppings and sauces.', page: 'contact/', photo: 'images/machines/ice-cream', photoAlt: 'Pink ice cream vending machine with a large touchscreen' },
+  { id: 'acai', category: 'frozen', name: 'Açaí Machine', tag: 'Frozen', short: 'Fresh açaí bowls on demand, with toppings and sauces.', page: 'contact/', photo: 'images/machines/acai', photoAlt: 'Purple açaí bowl vending machine with a large touchscreen' },
+  { id: 'coffee', category: 'coffee', name: 'Coffee Machine', tag: 'Hot drinks', short: 'Fresh coffee and hot drinks, ordered on a touchscreen.', page: 'contact/', photo: 'images/machines/coffee', photoAlt: 'Black coffee vending machine with a touchscreen drinks menu' }
 ];
 
 // Comes with every machine. Shown on the home page, product pages and the builder.

@@ -11,8 +11,8 @@ export const TODAY = '2026-11-30';
 
 // Pull MACHINES, CATEGORIES and machineSVG out of the browser file so there is one source of truth.
 const siteSrc = fs.readFileSync(path.join(ROOT, 'site.js'), 'utf8');
-export const { MACHINES, CATEGORIES, INCLUDED, ENQUIRY_EMAIL, machineSVG, machineCard, esc } =
-  new Function(siteSrc + '\nreturn { MACHINES, CATEGORIES, INCLUDED, ENQUIRY_EMAIL, machineSVG, machineCard, esc };')();
+export const { MACHINES, MORE_MACHINES, CATEGORIES, INCLUDED, ENQUIRY_EMAIL, machineSVG, machineCard, esc } =
+  new Function(siteSrc + '\nreturn { MACHINES, MORE_MACHINES, CATEGORIES, INCLUDED, ENQUIRY_EMAIL, machineSVG, machineCard, esc };')();
 export const machine = id => MACHINES.find(m => m.id === id);
 
 export const pages = [];   // collected for sitemap.xml
