@@ -105,7 +105,6 @@ const NAV = [
   ['build', 'Build your machine', 'build/'],
   ['venues', 'For venues', 'venues/'],
   ['blog', 'Blog', 'blog/'],
-  ['quiz', 'Quiz', 'quiz/'],
   ['login', 'Log in', 'dashboard/']
 ];
 
