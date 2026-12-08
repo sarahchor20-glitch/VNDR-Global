@@ -199,7 +199,7 @@ function buildPage() {
       <div class="cfg-steps">
         <fieldset class="cfg-step">
           <legend><span class="n">01</span>Machine type</legend>
-          <div class="opts opts-4">${TYPES.map((t, i) => opt('type', t.id, t.name, esc(t.sub), i === 0, `<img src="${root}${PHOTOS[t.photo].file}-sm.jpg" alt="" loading="lazy" width="320" height="400">`)).join('')}</div>
+          <div class="f"><label for="type" class="sr-only">Machine type</label><select id="type" name="type" class="cfg-select">${TYPES.map((t, i) => `<option value="${t.id}"${i === 0 ? ' selected' : ''}>${esc(t.name)}: ${esc(t.sub)}</option>`).join('')}</select></div>
         </fieldset>
         <fieldset class="cfg-step" id="stepTemp">
           <legend><span class="n">02</span>Temperature</legend>
@@ -260,7 +260,7 @@ function buildPage() {
 const PH = ${JSON.stringify(Object.fromEntries(['ramenBlack', 'snackHall', 'snackFront', 'studioFront2'].map(k => [k, PHOTOS[k].file])))};
 const TYPES = ${JSON.stringify(Object.fromEntries(TYPES.map(t => [t.id, t.name])))};
 const form = document.getElementById('cfg');
-const val = n => (form.querySelector('[name="' + n + '"]:checked') || {}).value;
+const val = n => { const el = form.querySelector('select[name="' + n + '"]'); return el ? el.value : (form.querySelector('[name="' + n + '"]:checked') || {}).value; };
 function setDisabled(name, value, disabled) {
   const i = form.querySelector('[name="' + name + '"][value="' + value + '"]');
   i.disabled = disabled;

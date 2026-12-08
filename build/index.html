@@ -55,7 +55,7 @@
       <div class="cfg-steps">
         <fieldset class="cfg-step">
           <legend><span class="n">01</span>Machine type</legend>
-          <div class="opts opts-4"><label class="opt"><input type="radio" name="type" value="ramen" checked><span class="opt-body"><img src="../images/machines/ramen-touchscreen-black-sm.jpg" alt="" loading="lazy" width="320" height="400"><b>Ramen</b><small>Hot noodles with a built-in hot-water station</small></span></label><label class="opt"><input type="radio" name="type" value="snack" ><span class="opt-body"><img src="../images/machines/snack-drink-hallway-sm.jpg" alt="" loading="lazy" width="320" height="400"><b>Snack</b><small>Chips, chocolate, bars and more</small></span></label><label class="opt"><input type="radio" name="type" value="drinks" ><span class="opt-body"><img src="../images/machines/studio-front-2-sm.jpg" alt="" loading="lazy" width="320" height="400"><b>Drinks</b><small>Water, soft drinks, energy drinks</small></span></label><label class="opt"><input type="radio" name="type" value="combo" ><span class="opt-body"><img src="../images/machines/snack-drink-front-sm.jpg" alt="" loading="lazy" width="320" height="400"><b>Snack + drink combo</b><small>Snacks and drinks in one machine</small></span></label></div>
+          <div class="f"><label for="type" class="sr-only">Machine type</label><select id="type" name="type" class="cfg-select"><option value="ramen" selected>Ramen: Hot noodles with a built-in hot-water station</option><option value="snack">Snack: Chips, chocolate, bars and more</option><option value="drinks">Drinks: Water, soft drinks, energy drinks</option><option value="combo">Snack + drink combo: Snacks and drinks in one machine</option></select></div>
         </fieldset>
         <fieldset class="cfg-step" id="stepTemp">
           <legend><span class="n">02</span>Temperature</legend>
@@ -143,7 +143,7 @@
 const PH = {"ramenBlack":"images/machines/ramen-touchscreen-black","snackHall":"images/machines/snack-drink-hallway","snackFront":"images/machines/snack-drink-front","studioFront2":"images/machines/studio-front-2"};
 const TYPES = {"ramen":"Ramen","snack":"Snack","drinks":"Drinks","combo":"Snack + drink combo"};
 const form = document.getElementById('cfg');
-const val = n => (form.querySelector('[name="' + n + '"]:checked') || {}).value;
+const val = n => { const el = form.querySelector('select[name="' + n + '"]'); return el ? el.value : (form.querySelector('[name="' + n + '"]:checked') || {}).value; };
 function setDisabled(name, value, disabled) {
   const i = form.querySelector('[name="' + name + '"][value="' + value + '"]');
   i.disabled = disabled;
